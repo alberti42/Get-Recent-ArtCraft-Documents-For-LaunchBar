@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to the Get Recent ArtCraft Documents actions are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Six LaunchBar actions that list the files recently opened in the ArtCraft applications: Recent WordCraft Documents, Recent DeckCraft Documents, Recent PdfCraft Documents, Recent VectorCraft Documents, Recent SolidCraft Documents and Recent CADCraft Documents.
+- Return opens the file in the action's application, not in the default application for its type.
+- WordCraft, PdfCraft and VectorCraft: the actions read the applications' `config.toml`, which their releases after WordCraft 0.19.1, PdfCraft 0.22.0 and VectorCraft 0.24.1 write, and the files the earlier releases write.
+- Each GitHub release has one ZIP per action and `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all six, each with a build provenance attestation. The actions are signed with a Developer ID and notarized by Apple.
+
+[Unreleased]: https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/commits/main
