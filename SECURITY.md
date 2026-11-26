@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release receives fixes. To update, download the action's ZIP, or `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all six actions, from the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest) and install the actions again.
+Only the latest release receives fixes. To update, download the action's ZIP, or `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all seven actions, from the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest) and install the actions again.
 
 ## Reporting a vulnerability
 
@@ -20,6 +20,7 @@ Include the action and its version (`CFBundleVersion` in the action's `Contents/
   | Recent DeckCraft Documents | `DeckCraft/ui.json` | `recent` |
   | Recent PdfCraft Documents | `PdfCraft/config.toml`, else `PdfCraft/app.ron` | `[recent]` `recent`; `pdfcraft` → `recent` → `path` |
   | Recent VectorCraft Documents | `VectorCraft/config.toml`, else `VectorCraft/ui.json` | `[ui]` `recent_files`; `recent_files` |
+  | Recent PhotoCraft Documents | `Photocraft/config.toml`, else `Photocraft/preferences.json` | `[fileHandling]` `recentFiles`; `fileHandling` → `recentFiles` |
   | Recent SolidCraft Documents | `SolidCraft/app.ron` | `solidcraft.prefs` → `recent` |
   | Recent CADCraft Documents | `ai.storyteller.cadcraft/app.ron` | `cadcraft.prefs` → `recentFiles` |
 

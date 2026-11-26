@@ -4,7 +4,7 @@
 [![notarized download](https://img.shields.io/github/actions/workflow/status/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/verify-release.yml?label=notarized%20download&logo=apple)](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/actions/workflows/verify-release.yml)
 [![license](https://img.shields.io/github/license/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar)](LICENSE)
 
-This repository provides six actions for [LaunchBar](https://www.obdev.at/products/launchbar/actions.html) that list the files recently opened in the ArtCraft applications:
+This repository provides seven actions for [LaunchBar](https://www.obdev.at/products/launchbar/actions.html) that list the files recently opened in the ArtCraft applications:
 
 | Action | Application | Where the app keeps its recent files (`~/Library/Application Support/`) |
 |---|---|---|
@@ -12,16 +12,17 @@ This repository provides six actions for [LaunchBar](https://www.obdev.at/produc
 | Recent DeckCraft Documents | [DeckCraft](https://github.com/storytold/deckcraft) | `DeckCraft/ui.json` (`recent`) |
 | Recent PdfCraft Documents | [PdfCraft](https://github.com/storytold/pdfcraft) | `PdfCraft/config.toml` (`[recent]` `recent`), else `PdfCraft/app.ron` (`pdfcraft` → `recent`) |
 | Recent VectorCraft Documents | [VectorCraft](https://github.com/storytold/vectorcraft) | `VectorCraft/config.toml` (`[ui]` `recent_files`), else `VectorCraft/ui.json` (`recent_files`) |
+| Recent PhotoCraft Documents | [PhotoCraft](https://github.com/storytold/photocraft) | `Photocraft/config.toml` (`[fileHandling]` `recentFiles`), else `Photocraft/preferences.json` (`fileHandling` → `recentFiles`) |
 | Recent SolidCraft Documents | [SolidCraft](https://github.com/tangency-labs/solidcraft) | `SolidCraft/app.ron` (`solidcraft.prefs` → `recent`) |
 | Recent CADCraft Documents | [CADCraft](https://github.com/storytold/cadcraft) | `ai.storyteller.cadcraft/app.ron` (`cadcraft.prefs` → `recentFiles`) |
 
-WordCraft, PdfCraft and VectorCraft move their settings to `config.toml` after the versions installed on 2026-11-26 (WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1); their source on `main` already writes it. The actions read `config.toml` when it exists and the old file otherwise.
+WordCraft, PdfCraft, VectorCraft and PhotoCraft move their settings to `config.toml` after the versions installed on 2026-11-26 (WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1, PhotoCraft 0.23.1); their source on `main` already writes it. The actions read `config.toml` when it exists and the old file otherwise.
 
 The list is newest first. Files that no longer exist are left out. Return opens the file in the action's application, not in the default application for its type: a `.docx` opens in WordCraft even when Word is installed.
 
 ## Installation
 
-1. **Download** from the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest) either the ZIP of one action, such as `Recent-WordCraft-Documents.zip`, or [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) with all six.
+1. **Download** from the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest) either the ZIP of one action, such as `Recent-WordCraft-Documents.zip`, or [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) with all seven.
 2. **Extract** the ZIP.
 3. **Double-click** each `.lbaction` to install it in LaunchBar, or copy it to `~/Library/Application Support/LaunchBar/Actions` and restart LaunchBar.
 
@@ -49,7 +50,7 @@ Compilation from the source code is not necessary if you simply plan to use the 
    ```sh
    bin/build_actions.sh
    ```
-   The script copies the `Info.plist` files that git tracks to `build/Actions/`, copies `Shared/default.py` and `Shared/open.sh` into each bundle's `Contents/Scripts/`, compiles `Stub/main.c` for arm64 and x86_64 into each bundle's `Contents/MacOS/RecentArtCraftDocuments`, signs each bundle, and packs one ZIP per action and `build/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all six. Without an argument it signs ad hoc. To sign with a Developer ID, give the identity as argument:
+   The script copies the `Info.plist` files that git tracks to `build/Actions/`, copies `Shared/default.py` and `Shared/open.sh` into each bundle's `Contents/Scripts/`, compiles `Stub/main.c` for arm64 and x86_64 into each bundle's `Contents/MacOS/RecentArtCraftDocuments`, signs each bundle, and packs one ZIP per action and `build/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all seven. Without an argument it signs ad hoc. To sign with a Developer ID, give the identity as argument:
    ```sh
    bin/build_actions.sh "Developer ID Application: Your Name (TEAMID)"
    ```
@@ -59,11 +60,11 @@ Compilation from the source code is not necessary if you simply plan to use the 
 
 ## Releasing
 
-`CHANGELOG.md` is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). Pre-releases carry a `-beta.N` suffix (`vX.Y.Z-beta.N`). The six actions share one version.
+`CHANGELOG.md` is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). Pre-releases carry a `-beta.N` suffix (`vX.Y.Z-beta.N`). The seven actions share one version.
 
 1. Describe the changes under `## [Unreleased]` in `CHANGELOG.md` (Keep a Changelog 1.1.0).
 2. `bin/bump_version.sh vX.Y.Z` (or `vX.Y.Z-beta.N`): sets `CFBundleVersion` in `Actions/*.lbaction/Contents/Info.plist`, moves the `[Unreleased]` entries under the version with `bin/changelog.py` (releases only), commits and tags.
-3. `git push origin main --tags`. The tag starts `.github/workflows/draft-release.yml`: build with the Developer ID, notarize `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with `notarytool`, attest the build provenance of the seven ZIP files, and create a draft release with them. The release notes are the version's `CHANGELOG.md` section and a link to the commits since the previous tag. The workflow fails if the tag does not match `CFBundleVersion`.
+3. `git push origin main --tags`. The tag starts `.github/workflows/draft-release.yml`: build with the Developer ID, notarize `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with `notarytool`, attest the build provenance of the eight ZIP files, and create a draft release with them. The release notes are the version's `CHANGELOG.md` section and a link to the commits since the previous tag. The workflow fails if the tag does not match `CFBundleVersion`.
 4. Publish the draft on GitHub. `.github/workflows/verify-release.yml` then checks the published ZIP files (provenance, signature, team, notarization); it also runs weekly.
 
 ## Security
