@@ -1,0 +1,92 @@
+name: Verify Published Release
+
+# Checks the ZIP files attached to the latest published release — the files
+# users download — the way a user's Mac would:
+#   1. Build provenance: each ZIP was built by draft-release.yml from a tag.
+#   2. Each .lbaction bundle: signature (which seals default.py and open.sh)
+#      and team, notarization, and Gatekeeper accepts it as "Notarized Developer ID".
+#   3. Contents: CFBundleVersion matches the tag, and the scripts are executable.
+#
+# Runs weekly, when a release is published, and on demand. A check can fail with
+# no new release, for example if Apple revokes the certificate or the ticket.
+# Needs no secrets.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays, 06:00 UTC
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: read       # download the release assets
+  attestations: read   # read the build provenance attestations
+
+jobs:
+  verify:
+    runs-on: macos-26
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO:     ${{ github.repository }}
+      TEAM_ID:  9V3X7C8VCK
+
+    steps:
+      - name: Download the latest release
+        id: rel
+        run: |
+          # Without a tag, gh picks the latest release: not a draft, not a pre-release.
+          TAG=$(gh release view --repo "$REPO" --json tagName -q .tagName)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          mkdir assets
+          gh release download "$TAG" --repo "$REPO" --pattern '*.zip' --dir assets
+          shasum -a 256 assets/*.zip
+          ZIPS=(assets/*.zip)
+          test "${#ZIPS[@]}" -eq 7
+          echo "Latest release: $TAG"
+
+      - name: Verify build provenance
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          for ZIP in assets/*.zip; do
+            gh attestation verify "$ZIP" \
+              --repo "$REPO" \
+              --signer-workflow "$REPO/.github/workflows/draft-release.yml" \
+              --source-ref "refs/tags/$TAG"
+          done
+
+      - name: Extract the actions
+        run: |
+          for ZIP in assets/*.zip; do
+            ditto -x -k "$ZIP" "extracted/$(basename "$ZIP" .zip)"
+          done
+          find extracted -maxdepth 2 -name '*.lbaction'
+
+      - name: Verify the action bundles (signature, notarization, Gatekeeper)
+        run: |
+          find extracted -maxdepth 2 -name '*.lbaction' -print0 | while IFS= read -r -d '' BUNDLE; do
+            echo "── $BUNDLE"
+            codesign --verify --strict --deep --verbose=2 "$BUNDLE"
+            TEAM=$(codesign -dv "$BUNDLE" 2>&1 | sed -n 's/^TeamIdentifier=//p')
+            echo "TeamIdentifier: $TEAM"
+            test "$TEAM" = "$TEAM_ID"
+            codesign --verify --strict --check-notarization -R="notarized" --verbose "$BUNDLE"
+            # --type open: what Gatekeeper checks when you double-click the action.
+            # --type execute answers "does not seem to be an app" for an .lbaction.
+            OUT=$(spctl --assess --type open --context context:primary-signature --verbose=4 "$BUNDLE" 2>&1 || true)
+            echo "$OUT"
+            echo "$OUT" | grep -q "source=Notarized Developer ID"
+          done
+
+      - name: Check the contents
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          test "$(find extracted/Get-Recent-ArtCraft-Documents-For-LaunchBar -maxdepth 1 -name '*.lbaction' | wc -l)" -eq 6
+          find extracted -maxdepth 2 -name '*.lbaction' -print0 | while IFS= read -r -d '' BUNDLE; do
+            V=$(plutil -extract CFBundleVersion raw "$BUNDLE/Contents/Info.plist")
+            echo "$BUNDLE: CFBundleVersion $V"
+            test "$V" = "${TAG#v}"
+            test -x "$BUNDLE/Contents/Scripts/default.py"
+            test -x "$BUNDLE/Contents/Scripts/open.sh"
+          done
