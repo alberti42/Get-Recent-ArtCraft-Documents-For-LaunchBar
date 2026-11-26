@@ -92,6 +92,16 @@ class Readers(unittest.TestCase):
         self.write("PdfCraft/config.toml", "[layout]\nx = 1\n\n[recent]\nrecent = '%s'\nrecent_limit = 12\n" % recent)
         self.assertEqual(self.recent("ai.storyteller.pdfcraft"), ["/a/a.pdf", "/a/b.pdf"])
 
+    def test_photocraft_preferences_json(self):
+        prefs = {"fileHandling": {"recentFileCount": 20, "recentFiles": ["/a/b.png", "/a/c.psd"]}}
+        self.write("Photocraft/preferences.json", json.dumps(prefs))
+        self.assertEqual(self.recent("ai.storyteller.photocraft"), ["/a/b.png", "/a/c.psd"])
+
+    def test_photocraft_config_toml(self):
+        self.write("Photocraft/preferences.json", json.dumps({"fileHandling": {"recentFiles": ["/old.png"]}}))
+        self.write("Photocraft/config.toml", '[fileHandling]\nrecentFileCount = 20\nrecentFiles = ["/a/b.png"]\n\n[general]\nx = 1\n')
+        self.assertEqual(self.recent("ai.storyteller.photocraft"), ["/a/b.png"])
+
     def test_solidcraft(self):
         prefs = {"recent": ["/a/b.sc"], "recent_opened_at": {"/a/b.sc": 1}}
         self.write("SolidCraft/app.ron", app_ron({"solidcraft.prefs": json.dumps(prefs), "egui": "(options:())"}))

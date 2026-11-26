@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>RecentArtCraftDocuments</string>
+	<key>CFBundleIconFile</key>
+	<string>ai.storyteller.photocraft</string>
+	<key>CFBundleIdentifier</key>
+	<string>Alberti42.LaunchBar.action.RecentPhotoCraftDocuments</string>
+	<key>CFBundleName</key>
+	<string>Recent PhotoCraft Documents</string>
+	<key>CFBundleVersion</key>
+	<string>0.1.0</string>
+	<key>LBAssociatedApplication</key>
+	<string>ai.storyteller.photocraft</string>
+	<key>LBDescription</key>
+	<dict>
+		<key>LBAuthor</key>
+		<string>Andrea Alberti</string>
+		<key>LBEmail</key>
+		<string>a.alberti82@gmail.com</string>
+		<key>LBRequirements</key>
+		<string>PhotoCraft</string>
+		<key>LBResult</key>
+		<string>The list of files recently opened in PhotoCraft</string>
+		<key>LBSummary</key>
+		<string>This action returns a list of files recently opened in PhotoCraft.</string>
+		<key>LBWebsiteURL</key>
+		<string>https://alberti42.github.io/</string>
+	</dict>
+	<key>LBRequiredApplication</key>
+	<string>ai.storyteller.photocraft</string>
+	<key>LBScripts</key>
+	<dict>
+		<key>LBDefaultScript</key>
+		<dict>
+			<key>LBKeepWindowActive</key>
+			<true/>
+			<key>LBResultType</key>
+			<string>unknown</string>
+			<key>LBReturnsResult</key>
+			<true/>
+			<key>LBScriptName</key>
+			<string>default.py</string>
+		</dict>
+	</dict>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.10</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Andrea Alberti</string>
+</dict>
+</plist>

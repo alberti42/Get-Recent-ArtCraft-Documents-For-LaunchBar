@@ -78,8 +78,8 @@ def from_ron(rel, keys, field=None):
 
 
 def from_toml(rel, keys, field=None):
-    """The craft settings store's config.toml (WordCraft, PdfCraft, VectorCraft
-    from their next releases on). A missing key means an empty list: the app
+    """The craft settings store's config.toml (WordCraft, PdfCraft, VectorCraft,
+    PhotoCraft from their next releases on). A missing key means an empty list: the app
     has moved to config.toml and no longer writes its old file."""
     def read():
         text = read_file(os.path.join(SUPPORT, rel))
@@ -110,6 +110,10 @@ APPS = {
     "ai.storyteller.vectorcraft": [
         from_toml("VectorCraft/config.toml", ["ui", "recent_files"]),
         from_json("VectorCraft/ui.json", ["recent_files"]),
+    ],
+    "ai.storyteller.photocraft": [
+        from_toml("Photocraft/config.toml", ["fileHandling", "recentFiles"]),
+        from_json("Photocraft/preferences.json", ["fileHandling", "recentFiles"]),
     ],
     "io.tangencylabs.solidcraft": [
         from_ron("SolidCraft/app.ron", ["solidcraft.prefs", "recent"]),
