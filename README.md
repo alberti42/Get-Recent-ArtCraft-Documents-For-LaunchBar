@@ -67,6 +67,10 @@ Compilation from the source code is not necessary if you simply plan to use the 
 3. `git push origin main --tags`. The tag starts `.github/workflows/draft-release.yml`: build with the Developer ID, notarize `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with `notarytool`, attest the build provenance of the eight ZIP files, and create a draft release with them. The release notes are the version's `CHANGELOG.md` section and a link to the commits since the previous tag. The workflow fails if the tag does not match `CFBundleVersion`.
 4. Publish the draft on GitHub. `.github/workflows/verify-release.yml` then checks the published ZIP files (provenance, signature, team, notarization); it also runs weekly.
 
+## Contributing
+
+Pull requests that add an action for another ArtCraft application are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Security
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
