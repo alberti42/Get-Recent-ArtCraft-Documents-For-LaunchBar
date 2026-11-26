@@ -1,0 +1,53 @@
+name: Build
+
+# Builds the actions, signed ad hoc, on every push to main and every pull
+# request, runs the tests of the script, and runs each action's script once.
+# Needs no secrets.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          /usr/bin/python3 --version
+
+      # /usr/bin/python3 is the Python LaunchBar finds on a Mac without
+      # /usr/local/bin/python3.
+      - name: Test the script
+        run: /usr/bin/python3 tests/test_default.py -v
+
+      - name: Build the actions
+        run: bin/build_actions.sh
+
+      - name: Check the actions
+        run: |
+          BUNDLES=(build/Actions/*.lbaction)
+          test "${#BUNDLES[@]}" -eq 6
+          for BUNDLE in build/Actions/*.lbaction; do
+            echo "── $BUNDLE"
+            EXE="$BUNDLE/Contents/MacOS/RecentArtCraftDocuments"
+            lipo -archs "$EXE" | grep -q arm64
+            lipo -archs "$EXE" | grep -q x86_64
+            codesign --verify --strict --deep "$BUNDLE"
+            test -x "$BUNDLE/Contents/Scripts/default.py"
+            test -x "$BUNDLE/Contents/Scripts/open.sh"
+            # The runner has no ArtCraft settings; the script prints an empty JSON list.
+            OUT=$("$BUNDLE/Contents/Scripts/default.py")
+            echo "$OUT"
+            test "$OUT" = "[]"
+          done
+          ZIPS=(build/*.zip)
+          test "${#ZIPS[@]}" -eq 7
