@@ -6,6 +6,8 @@
 
 This repository provides seven actions for [LaunchBar](https://www.obdev.at/products/launchbar/actions.html) that list the files recently opened in the ArtCraft applications:
 
+<img alt="Screenshot of Recent VectorCraft Documents in LaunchBar" src="Images/VectorCraft_screenshot.jpg" width="687">
+
 | Action | Application | Where the app keeps its recent files (`~/Library/Application Support/`) |
 |---|---|---|
 | Recent WordCraft Documents | [WordCraft](https://github.com/storytold/wordcraft) | `WordCraft/config.toml` (`recent`), else `WordCraft/ui.json` (`recent`) |
