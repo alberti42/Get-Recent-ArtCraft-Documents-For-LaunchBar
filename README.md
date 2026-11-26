@@ -4,37 +4,49 @@
 [![notarized download](https://img.shields.io/github/actions/workflow/status/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/verify-release.yml?label=notarized%20download&logo=apple)](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/actions/workflows/verify-release.yml)
 [![license](https://img.shields.io/github/license/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar)](LICENSE)
 
-This repository provides seven actions for [LaunchBar](https://www.obdev.at/products/launchbar/actions.html) that list the files recently opened in the ArtCraft applications:
+Seven actions for [LaunchBar](https://www.obdev.at/products/launchbar/index.html) that list the files you recently opened in the ArtCraft applications. Choose a file and press Return to open it in its application.
 
 <img alt="Screenshot of Recent VectorCraft Documents in LaunchBar" src="Images/VectorCraft_screenshot.png" width="687">
 
-| Action | Download | Application | Where the app keeps its recent files (`~/Library/Application Support/`) |
-|---|---|---|---|
-| Recent WordCraft Documents | [Recent-WordCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-WordCraft-Documents.zip) | [WordCraft](https://github.com/storytold/wordcraft) | `WordCraft/config.toml` (`recent`), else `WordCraft/ui.json` (`recent`) |
-| Recent DeckCraft Documents | [Recent-DeckCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-DeckCraft-Documents.zip) | [DeckCraft](https://github.com/storytold/deckcraft) | `DeckCraft/ui.json` (`recent`) |
-| Recent PdfCraft Documents | [Recent-PdfCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PdfCraft-Documents.zip) | [PdfCraft](https://github.com/storytold/pdfcraft) | `PdfCraft/config.toml` (`[recent]` `recent`), else `PdfCraft/app.ron` (`pdfcraft` → `recent`) |
-| Recent VectorCraft Documents | [Recent-VectorCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-VectorCraft-Documents.zip) | [VectorCraft](https://github.com/storytold/vectorcraft) | `VectorCraft/config.toml` (`[ui]` `recent_files`), else `VectorCraft/ui.json` (`recent_files`) |
-| Recent PhotoCraft Documents | [Recent-PhotoCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PhotoCraft-Documents.zip) | [PhotoCraft](https://github.com/storytold/photocraft) | `Photocraft/config.toml` (`[fileHandling]` `recentFiles`), else `Photocraft/preferences.json` (`fileHandling` → `recentFiles`) |
-| Recent SolidCraft Documents | [Recent-SolidCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-SolidCraft-Documents.zip) | [SolidCraft](https://github.com/tangency-labs/solidcraft) | `SolidCraft/app.ron` (`solidcraft.prefs` → `recent`) |
-| Recent CADCraft Documents | [Recent-CADCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-CADCraft-Documents.zip) | [CADCraft](https://github.com/storytold/cadcraft) | `ai.storyteller.cadcraft/app.ron` (`cadcraft.prefs` → `recentFiles`) |
+## Install
 
-WordCraft, PdfCraft, VectorCraft and PhotoCraft move their settings to `config.toml` after the versions installed on 2026-11-26 (WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1, PhotoCraft 0.23.1); their source on `main` already writes it. The actions read `config.toml` when it exists and the old file otherwise.
+1. Click **Download** next to your application in the table below.
+2. Open the downloaded file: Safari unpacks the ZIP by itself; otherwise, double-click the ZIP in your Downloads folder.
+3. Double-click the action, for example `Recent WordCraft Documents.lbaction`. LaunchBar asks whether you want to install it; confirm.
 
-The list is newest first. Files that no longer exist are left out. Return opens the file in the action's application, not in the default application for its type: a `.docx` opens in WordCraft even when Word is installed.
+| Application | Action |
+|---|---|
+| [WordCraft](https://github.com/storytold/wordcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-WordCraft-Documents.zip) |
+| [DeckCraft](https://github.com/storytold/deckcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-DeckCraft-Documents.zip) |
+| [PdfCraft](https://github.com/storytold/pdfcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PdfCraft-Documents.zip) |
+| [VectorCraft](https://github.com/storytold/vectorcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-VectorCraft-Documents.zip) |
+| [PhotoCraft](https://github.com/storytold/photocraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PhotoCraft-Documents.zip) |
+| [SolidCraft](https://github.com/tangency-labs/solidcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-SolidCraft-Documents.zip) |
+| [CADCraft](https://github.com/storytold/cadcraft) | [Download](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-CADCraft-Documents.zip) |
 
-## Installation
+To install all seven at once, download [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) and double-click each action in it.
 
-1. **Download** the ZIP of one action from the table above, or [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) with all seven. The links point to the files of the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest).
-2. **Extract** the ZIP.
-3. **Double-click** each `.lbaction` to install it in LaunchBar, or copy it to `~/Library/Application Support/LaunchBar/Actions` and restart LaunchBar.
+The actions are signed and notarized by Apple, so macOS opens them without a warning. The links always point to the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest).
 
-The actions in a release are signed with a Developer ID and notarized by Apple.
+## Use
 
-## Usage
-
-Activate LaunchBar, type the name of the action (for example "Recent WordCraft"), and press Space or the right arrow to list the recent documents.
+Open LaunchBar, type the name of the action (for example "Recent WordCraft"), and press Space or the right arrow. The list shows the newest file first; files that no longer exist are left out. Press Return to open a file in the action's application, even when another application is the default for that type: a `.docx` opens in WordCraft even when Word is installed.
 
 ## How it works
+
+Each action reads the file in which its application keeps the list of recent files, in `~/Library/Application Support/`:
+
+| Action | File (entries read) |
+|---|---|
+| Recent WordCraft Documents | `WordCraft/config.toml` (`recent`), else `WordCraft/ui.json` (`recent`) |
+| Recent DeckCraft Documents | `DeckCraft/ui.json` (`recent`) |
+| Recent PdfCraft Documents | `PdfCraft/config.toml` (`[recent]` `recent`), else `PdfCraft/app.ron` (`pdfcraft` → `recent`) |
+| Recent VectorCraft Documents | `VectorCraft/config.toml` (`[ui]` `recent_files`), else `VectorCraft/ui.json` (`recent_files`) |
+| Recent PhotoCraft Documents | `Photocraft/config.toml` (`[fileHandling]` `recentFiles`), else `Photocraft/preferences.json` (`fileHandling` → `recentFiles`) |
+| Recent SolidCraft Documents | `SolidCraft/app.ron` (`solidcraft.prefs` → `recent`) |
+| Recent CADCraft Documents | `ai.storyteller.cadcraft/app.ron` (`cadcraft.prefs` → `recentFiles`) |
+
+WordCraft, PdfCraft, VectorCraft and PhotoCraft move their settings to `config.toml` after the versions installed on 2026-11-26 (WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1, PhotoCraft 0.23.1); their source on `main` already writes it. The actions read `config.toml` when it exists and the old file otherwise.
 
 Every action runs the same Python script, `Shared/default.py`. It reads `LBAssociatedApplication` from the action's `Info.plist` and looks up that bundle identifier in the table `APPS`. It runs with the Python 3.9 of the Command Line Tools (`/usr/bin/python3`) and uses only the standard library. Each item carries `action: open.sh`; `Shared/open.sh` runs `open -b <LBAssociatedApplication> <path>`.
 
