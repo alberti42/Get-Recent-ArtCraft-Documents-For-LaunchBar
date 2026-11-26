@@ -41,7 +41,7 @@ jobs:
           gh release download "$TAG" --repo "$REPO" --pattern '*.zip' --dir assets
           shasum -a 256 assets/*.zip
           ZIPS=(assets/*.zip)
-          test "${#ZIPS[@]}" -eq 7
+          test "${#ZIPS[@]}" -eq 8
           echo "Latest release: $TAG"
 
       - name: Verify build provenance
@@ -82,7 +82,7 @@ jobs:
         env:
           TAG: ${{ steps.rel.outputs.tag }}
         run: |
-          test "$(find extracted/Get-Recent-ArtCraft-Documents-For-LaunchBar -maxdepth 1 -name '*.lbaction' | wc -l)" -eq 6
+          test "$(find extracted/Get-Recent-ArtCraft-Documents-For-LaunchBar -maxdepth 1 -name '*.lbaction' | wc -l)" -eq 7
           find extracted -maxdepth 2 -name '*.lbaction' -print0 | while IFS= read -r -d '' BUNDLE; do
             V=$(plutil -extract CFBundleVersion raw "$BUNDLE/Contents/Info.plist")
             echo "$BUNDLE: CFBundleVersion $V"

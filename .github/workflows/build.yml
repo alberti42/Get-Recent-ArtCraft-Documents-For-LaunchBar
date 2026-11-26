@@ -35,7 +35,7 @@ jobs:
       - name: Check the actions
         run: |
           BUNDLES=(build/Actions/*.lbaction)
-          test "${#BUNDLES[@]}" -eq 6
+          test "${#BUNDLES[@]}" -eq 7
           for BUNDLE in build/Actions/*.lbaction; do
             echo "── $BUNDLE"
             EXE="$BUNDLE/Contents/MacOS/RecentArtCraftDocuments"
@@ -50,4 +50,4 @@ jobs:
             test "$OUT" = "[]"
           done
           ZIPS=(build/*.zip)
-          test "${#ZIPS[@]}" -eq 7
+          test "${#ZIPS[@]}" -eq 8
