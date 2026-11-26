@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-26
+
 ### Fixed
 
 - ⌘-Return opened the file instead of revealing it in Finder. It now reveals the file, as for other files in LaunchBar.
@@ -20,5 +22,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - WordCraft, PdfCraft, VectorCraft and PhotoCraft: the actions read the applications' `config.toml`, which their releases after WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1 and PhotoCraft 0.23.1 write, and the files the earlier releases write.
 - Each GitHub release has one ZIP per action and `Get-Recent-ArtCraft-Documents-For-LaunchBar.zip` with all seven, each with a build provenance attestation. The actions are signed with a Developer ID and notarized by Apple.
 
-[Unreleased]: https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/tag/v0.1.0

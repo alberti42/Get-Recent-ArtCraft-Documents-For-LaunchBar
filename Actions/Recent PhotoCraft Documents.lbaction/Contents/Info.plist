@@ -11,7 +11,7 @@
 	<key>CFBundleName</key>
 	<string>Recent PhotoCraft Documents</string>
 	<key>CFBundleVersion</key>
-	<string>0.1.0</string>
+	<string>0.1.1</string>
 	<key>LBAssociatedApplication</key>
 	<string>ai.storyteller.photocraft</string>
 	<key>LBDescription</key>
