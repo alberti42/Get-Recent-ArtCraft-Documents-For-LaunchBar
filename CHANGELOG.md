@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- ⌘-Return opened the file instead of revealing it in Finder. It now reveals the file, as for other files in LaunchBar.
+- LaunchBar now hides when you open a file or reveal it in Finder.
+
 ## [0.1.0] - 2026-11-26
 
 ### Added
