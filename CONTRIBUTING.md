@@ -37,7 +37,7 @@ An action for an application `<App>` with the bundle identifier `<bundle id>` ne
 
 4. **The workflows.** The number of actions and of ZIP files is written in `.github/workflows/build.yml` and `.github/workflows/verify-release.yml` (`-eq`), and in the comments of `.github/workflows/draft-release.yml`. Increase each by one.
 
-5. **The documents.** Add the action to the tables in `README.md` and `SECURITY.md`, and update the number of actions where the text gives it. Describe the change under `## [Unreleased]` in `CHANGELOG.md`, in the format of [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
+5. **The documents.** Add the action to the tables in `README.md` (with the download link `releases/latest/download/Recent-<App>-Documents.zip`, which works from the first release that has the action) and `SECURITY.md`, and update the number of actions where the text gives it. Describe the change under `## [Unreleased]` in `CHANGELOG.md`, in the format of [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
 ## Checking your change
 

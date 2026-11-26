@@ -8,15 +8,15 @@ This repository provides seven actions for [LaunchBar](https://www.obdev.at/prod
 
 <img alt="Screenshot of Recent VectorCraft Documents in LaunchBar" src="Images/VectorCraft_screenshot.png" width="687">
 
-| Action | Application | Where the app keeps its recent files (`~/Library/Application Support/`) |
-|---|---|---|
-| Recent WordCraft Documents | [WordCraft](https://github.com/storytold/wordcraft) | `WordCraft/config.toml` (`recent`), else `WordCraft/ui.json` (`recent`) |
-| Recent DeckCraft Documents | [DeckCraft](https://github.com/storytold/deckcraft) | `DeckCraft/ui.json` (`recent`) |
-| Recent PdfCraft Documents | [PdfCraft](https://github.com/storytold/pdfcraft) | `PdfCraft/config.toml` (`[recent]` `recent`), else `PdfCraft/app.ron` (`pdfcraft` → `recent`) |
-| Recent VectorCraft Documents | [VectorCraft](https://github.com/storytold/vectorcraft) | `VectorCraft/config.toml` (`[ui]` `recent_files`), else `VectorCraft/ui.json` (`recent_files`) |
-| Recent PhotoCraft Documents | [PhotoCraft](https://github.com/storytold/photocraft) | `Photocraft/config.toml` (`[fileHandling]` `recentFiles`), else `Photocraft/preferences.json` (`fileHandling` → `recentFiles`) |
-| Recent SolidCraft Documents | [SolidCraft](https://github.com/tangency-labs/solidcraft) | `SolidCraft/app.ron` (`solidcraft.prefs` → `recent`) |
-| Recent CADCraft Documents | [CADCraft](https://github.com/storytold/cadcraft) | `ai.storyteller.cadcraft/app.ron` (`cadcraft.prefs` → `recentFiles`) |
+| Action | Download | Application | Where the app keeps its recent files (`~/Library/Application Support/`) |
+|---|---|---|---|
+| Recent WordCraft Documents | [Recent-WordCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-WordCraft-Documents.zip) | [WordCraft](https://github.com/storytold/wordcraft) | `WordCraft/config.toml` (`recent`), else `WordCraft/ui.json` (`recent`) |
+| Recent DeckCraft Documents | [Recent-DeckCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-DeckCraft-Documents.zip) | [DeckCraft](https://github.com/storytold/deckcraft) | `DeckCraft/ui.json` (`recent`) |
+| Recent PdfCraft Documents | [Recent-PdfCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PdfCraft-Documents.zip) | [PdfCraft](https://github.com/storytold/pdfcraft) | `PdfCraft/config.toml` (`[recent]` `recent`), else `PdfCraft/app.ron` (`pdfcraft` → `recent`) |
+| Recent VectorCraft Documents | [Recent-VectorCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-VectorCraft-Documents.zip) | [VectorCraft](https://github.com/storytold/vectorcraft) | `VectorCraft/config.toml` (`[ui]` `recent_files`), else `VectorCraft/ui.json` (`recent_files`) |
+| Recent PhotoCraft Documents | [Recent-PhotoCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-PhotoCraft-Documents.zip) | [PhotoCraft](https://github.com/storytold/photocraft) | `Photocraft/config.toml` (`[fileHandling]` `recentFiles`), else `Photocraft/preferences.json` (`fileHandling` → `recentFiles`) |
+| Recent SolidCraft Documents | [Recent-SolidCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-SolidCraft-Documents.zip) | [SolidCraft](https://github.com/tangency-labs/solidcraft) | `SolidCraft/app.ron` (`solidcraft.prefs` → `recent`) |
+| Recent CADCraft Documents | [Recent-CADCraft-Documents.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Recent-CADCraft-Documents.zip) | [CADCraft](https://github.com/storytold/cadcraft) | `ai.storyteller.cadcraft/app.ron` (`cadcraft.prefs` → `recentFiles`) |
 
 WordCraft, PdfCraft, VectorCraft and PhotoCraft move their settings to `config.toml` after the versions installed on 2026-11-26 (WordCraft 0.19.1, PdfCraft 0.22.0, VectorCraft 0.24.1, PhotoCraft 0.23.1); their source on `main` already writes it. The actions read `config.toml` when it exists and the old file otherwise.
 
@@ -24,7 +24,7 @@ The list is newest first. Files that no longer exist are left out. Return opens 
 
 ## Installation
 
-1. **Download** from the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest) either the ZIP of one action, such as `Recent-WordCraft-Documents.zip`, or [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) with all seven.
+1. **Download** the ZIP of one action from the table above, or [Get-Recent-ArtCraft-Documents-For-LaunchBar.zip](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest/download/Get-Recent-ArtCraft-Documents-For-LaunchBar.zip) with all seven. The links point to the files of the [latest release](https://github.com/alberti42/Get-Recent-ArtCraft-Documents-For-LaunchBar/releases/latest).
 2. **Extract** the ZIP.
 3. **Double-click** each `.lbaction` to install it in LaunchBar, or copy it to `~/Library/Application Support/LaunchBar/Actions` and restart LaunchBar.
 
